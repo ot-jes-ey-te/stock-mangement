@@ -1,0 +1,108 @@
+/* Topic 2: Recursive Function
+    #1 What is a Recursive Function?
+A recursive function is a function that calls itself to solve a problem.
+Instead of using loops (for, while), recursion solves a problem by breaking it into smaller subproblems.
+    #2 Two Important Parts of Recursion
+Every recursive function MUST have:
+1️* Base Case
+The condition that stops the recursion.
+Without it → X Infinite loop → Crash.
+2️* Recursive Case
+The function calls itself with a smaller value.
+    #3 Example 1: Factorial
+Formula: 
+    5! = 5 × 4 × 3 × 2 × 1
+Mathematically:
+    n! = n × (n-1)!
+Base case:
+    1! = 1  
+    0! = 1
+C++ Code: 
+
+    #include <iostream>
+    using namespace std;
+
+    int factorial(int n) {
+        if (n == 0 || n == 1)   // Base case
+            return 1;
+        else                    // Recursive case
+            return n * factorial(n - 1);
+    }
+
+    int main() {
+        int num;
+        cout << "Enter a number: ";
+        cin >> num;
+
+        cout << "Factorial = " << factorial(num);
+
+        return 0;
+    }
+
+Example Output: 
+
+    Enter a number: 5
+    Factorial = 120
+
+    #4 How Recursion worksfactorial(3)
+if user enter 3
+
+    = 3 * factorial(2)
+    = 3 * (2 * factorial(1))
+    = 3 * (2 * 1)
+    = 6
+
+** Now It Goes Back Up
+    Return from bottom:
+    factorial(1) = 1
+    Then:
+    factorial(2) = 2 * 1 = 2
+    Then:
+    factorial(3) = 3 * 2 = 6
+    Final Answer:
+    6
+
+It goes down ↓ until base case
+Then comes back up ↑ calculating results.
+
+    #5 Example 2: Sum of numbers from 1 to n
+Formula:
+    sum(n) = n + sum(n-1)
+Base case:
+    sum(1) = 1
+Code: 
+
+    #include <iostream>
+    using namespace std;
+
+    int sum(int n) {
+        if (n == 1)      // Base case
+            return 1;
+        else             // Recursive case
+            return n + sum(n - 1);
+    }
+
+    int main() {
+        int n;
+        cout << "Enter number: ";
+        cin >> n;
+
+        cout << "Sum = " << sum(n);
+
+        return 0;
+    }
+
+    #6 Recursion vs Loop
+---------------------------------------------------------------
+| Recursion                    | Loop                         |
+| ---------------------------- | ---------------------------- |
+| Function calls itself        | Uses for/while               |
+| Uses more memory             | Uses less memory             |
+| Cleaner for complex problems | Faster for simple repetition |
+---------------------------------------------------------------
+    #7 Common Mistakes
+❌ No base case
+❌ Wrong base condition
+❌ Infinite recursion
+❌ Stack overflow
+*/

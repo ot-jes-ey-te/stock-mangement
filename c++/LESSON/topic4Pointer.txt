@@ -1,0 +1,119 @@
+/* Topic 4: Pointer <*>
+    #1 What is a Pointer?
+A pointer is a variable that stores the address of another variable.
+Nomal variable: 
+    int a = 10;
+Pointer:
+    int *p = &a;
+    #2 Important Symbols
+-------------------------------------
+| Symbol   | Meaning                |
+| -------- | ---------------------- |
+| `&`      | Address of variable    |
+| `*`      | Pointer OR Dereference |
+| `int *p` | p is pointer to int    |
+-------------------------------------
+    #3 Basic Example
+
+    #include <iostream>
+    using namespace std;
+
+    int main() {
+        int a = 10;
+        int *p;
+
+        p = &a;   // store address of a
+
+        cout << "Value of a: " << a << endl;
+        cout << "Address of a: " << &a << endl;
+        cout << "Value stored in p: " << p << endl;
+        cout << "Value pointed by p: " << *p << endl;
+
+        return 0;
+    }
+
+Output Example: 
+
+    Value of a: 10
+    Address of a: 0x61ff08
+    Value stored in p: 0x61ff08
+    Value pointed by p: 10
+
+How It Works in Memory:
+Imagine:
+
+    a = 10
+    Address of a = 1000
+
+Pointer store: 
+
+    p = 1000
+
+When you write: 
+
+    *p
+
+It means:
+    Go to address 1000 and get the value → 10
+
+    #4 Why we use pointer?
+1️. Modify original variable
+2️. Dynamic memory
+3️. Arrays
+4️. Functions
+5️. Data structures (Linked List, Tree)
+
+    #5 Modify value using pointer
+
+    int a = 5;
+    int *p = &a;
+
+    *p = 20;
+
+    cout << a;   // Output: 20
+
+Why?
+Because *p changes the value at address of a.
+
+    #6 Pointer and Function
+Without pointer:
+
+    void change(int x) {
+        x = 50;
+    }
+it does NOT change original value.
+
+With pointer:
+
+    void change(int *x) {
+        *x = 50;
+    }
+
+    int main() {
+        int a = 10;
+        change(&a);
+        cout << a;  // 50
+    }
+
+    #7 Pointer and Arry
+
+    int arr[3] = {10, 20, 30};
+    int *p = arr;
+
+    cout << *p;        // 10
+    cout << *(p + 1);  // 20
+    cout << *(p + 2);  // 30
+Because array name is already an address.
+
+Simple Summary
+int a = 10;
+int *p = &a;
+---------------------------------
+| Expression | Meaning          |
+| ---------- | ---------------- |
+| `a`        | value            |
+| `&a`       | address          |
+| `p`        | address          |
+| `*p`       | value at address |
+---------------------------------
+*/

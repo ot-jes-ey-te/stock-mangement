@@ -1,0 +1,7 @@
+| Selection Sort                                 | Bubble Sort                        |
+| ---------------------------------------------- | ---------------------------------- |
+| Finds smallest element and places it correctly | Swaps adjacent elements repeatedly |
+| 1 swap per pass                                | Many swaps per pass                |
+| Fewer writes                                   | More writes                        |
+| Time: O(n²)                                    | Time: O(n²)                        |
+| Not adaptive                                   | Adaptive with `state` optimization |

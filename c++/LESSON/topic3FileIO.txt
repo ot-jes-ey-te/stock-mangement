@@ -1,0 +1,103 @@
+/* Topic 3: File IO
+    #1 What is File I/O?
+File I/O means: 
+    write out read in
+    input -> read data from file
+    output -> write data to file
+instead of using:
+    cin
+    cout
+We use:
+    ifstream    // input file
+    ofstream    // output file
+    #2 Library Needed
+    
+    #include <fstream>
+
+    #3 Writing to a File 
+Example: Write text into file
+
+#include <iostream>
+#include <fstream>
+using namespace std;
+
+int main() {
+    ofstream outFile;          // create file object
+    outFile.open("data.txt");  // open file
+
+    outFile << "Hello Panha!\n";
+    outFile << "This is File I/O in C++.";
+
+    outFile.close();           // close file
+
+    cout << "Data written successfully.";
+
+    return 0;
+}
+
+After running → A file named data.txt will be created.
+
+    #4 Reading from a File 
+
+#include <iostream>
+#include <fstream>
+using namespace std;
+
+int main() {
+    ifstream inFile;
+    string text;
+
+    inFile.open("data.txt");
+
+    while (getline(inFile, text)) {
+        cout << text << endl;
+    }
+
+    inFile.close();
+
+    return 0;
+}
+
+    #5 writing and Reading Numbers
+write numbers
+
+    ofstream outFile("numbers.txt");
+
+    outFile << 10 << endl;
+    outFile << 20 << endl;
+    outFile << 30 << endl;
+
+    outFile.close();
+
+Read numbers
+
+    ifstream inFile("numbers.txt");
+    int num;
+
+    while (inFile >> num) {
+        cout << num << endl;
+    }
+
+    inFile.close();
+
+    #6 Append Mode(Add without deleting old data)
+
+    ofstream outFile("data.txt", ios::app)
+
+Modes: 
+    ios::out → write
+    ios::in → read
+    ios::app → append
+
+    #7 Check if File Opened Successfully
+Very important for exam!
+
+    ifstream inFile("data.txt");
+
+    if (!inFile) {
+        cout << "Error opening file!";
+        return 1;
+    }
+
+*/
+

@@ -1,0 +1,39 @@
+Structure
+
+struct Product {
+    string Product_ID;
+    string Product_Name;
+    int Quantity;
+    float Unit_Price;
+    Product *next;
+};
+
+Functions
+
+void manu();
+
+void saveToCSV();
+void loadFromCSV();
+
+void addStock();
+void displayStock();
+void searchStock();
+void updateStock();
+void deleteStock();
+void generateReport();
+
+Flow
+
+Program Start
+      ↓
+loadFromCSV()
+      ↓
+Menu
+      ↓
+Add / Search / Update / Delete
+      ↓
+saveToCSV()
+      ↓
+Menu
+      ↓
+Exit

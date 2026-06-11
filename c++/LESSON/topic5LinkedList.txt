@@ -1,0 +1,150 @@
+# 📘 Linked List Notes (Head, Tail, and `next`)
+
+## 🔹 1. Structure
+
+```cpp
+struct Element {
+    int data;
+    Element *next;
+};
+
+struct List {
+    int n;
+    Element *head;
+    Element *tail;
+};
+```
+
+---
+
+## 🔹 2. Key Concepts
+
+* `Element` = a node (data + pointer)
+* `Element*` = address (pointer to a node)
+
+---
+
+## 🔹 3. Head and Tail
+
+* `ls->head` → pointer to **first node**
+* `ls->tail` → pointer to **last node**
+
+Example:
+
+```
+head
+ ↓
+[10 | • ] → [20 | • ] → [30 | NULL]
+                               ↑
+                              tail
+```
+
+---
+
+## 🔹 4. Important Expressions
+
+| Expression       | Meaning                |
+| ---------------- | ---------------------- |
+| `ls->head`       | address of first node  |
+| `ls->head->data` | value of first node    |
+| `ls->head->next` | address of second node |
+
+---
+
+## 🔹 5. `next` Pointer
+
+* `next` stores the **address of the next node**
+* If last node:
+
+```
+next = NULL
+```
+
+---
+
+## 🔹 6. Insert at Beginning (Core Idea)
+
+```cpp
+e->next = ls->head;
+ls->head = e;
+```
+
+### ✔ Meaning:
+
+1. Link new node to old list
+2. Move head to new node
+
+---
+
+## 🔹 7. Visualization
+
+Before:
+
+```
+head → [20] → [30] → NULL
+```
+
+After inserting 10:
+
+```
+head → [10] → [20] → [30] → NULL
+```
+
+---
+
+## 🔹 8. Very Important Rule ⭐
+
+👉 **“Connect first, then move pointer”**
+
+Correct:
+
+```cpp
+e->next = ls->head;
+ls->head = e;
+```
+
+Wrong:
+
+```cpp
+ls->head = e;
+e->next = ls->head;   // ❌ creates loop
+```
+
+---
+
+## 🔹 9. Common Mistakes ⚠️
+
+❌ Confusing:
+
+```
+ls->next   // WRONG (List has no next)
+```
+
+✔ Correct:
+
+```
+e->next
+```
+
+---
+
+## 🔹 10. Special Case (Empty List)
+
+```
+ls->head = NULL
+ls->tail = NULL
+```
+
+After first insert:
+
+```
+head = tail = new node
+```
+
+---
+
+## 🔹 11. One-Line Summary
+
+👉 `next` = address of next node
+👉 `head` = start of list
+👉 Insert front = **link → move head**
